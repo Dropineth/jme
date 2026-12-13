@@ -1,0 +1,15 @@
+{
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "node": "v22.16.0",
+  "checks": [
+    "12 unittest checks passed",
+    "72 public synthetic replay scenarios x 3 trusted policies",
+    "HTML generated; embedded JavaScript parsed with node --check"
+  ],
+  "limitations": [
+    "not Codex Cloud task",
+    "no actual hardware, network, Testnet or live browser playback",
+    "no untrusted sandbox or private holdout"
+  ]
+}
