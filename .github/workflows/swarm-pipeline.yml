@@ -1,0 +1,28 @@
+name: JME swarm L3-L7 rehearsal
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  swarm-rehearsal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check frozen baseline
+        run: sha256sum -c CHECKSUMS.sha256
+      - name: Execute cross-process loopback and release gates
+        run: python -m swarmbench.swarm_release --out dist-swarm
+      - name: Verify evidence digests
+        run: cd dist-swarm && sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jme-swarm-${{ github.sha }}
+          path: dist-swarm/
+          if-no-files-found: error
+          retention-days: 14
