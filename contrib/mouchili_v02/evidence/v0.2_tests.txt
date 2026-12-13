@@ -1,0 +1,42 @@
+timestamp=2026-12-13T13:53:52+08:00
+command=final full tests
+test_all_domains_balanced (test_benchmark.BenchmarkTests.test_all_domains_balanced) ... ok
+test_disconnected_node_never_fuses (test_benchmark.BenchmarkTests.test_disconnected_node_never_fuses) ... ok
+test_missing_nan_wrong_id_and_outgoing_gate (test_benchmark.BenchmarkTests.test_missing_nan_wrong_id_and_outgoing_gate) ... ok
+test_native_alert_precedence (test_benchmark.BenchmarkTests.test_native_alert_precedence) ... ok
+test_native_alert_violation_zeroes_score (test_benchmark.BenchmarkTests.test_native_alert_violation_zeroes_score) ... ok
+test_one_failure_disqualifies_full_run (test_benchmark.BenchmarkTests.test_one_failure_disqualifies_full_run) ... ok
+test_peer_expiry_frames_dedupe (test_benchmark.BenchmarkTests.test_peer_expiry_frames_dedupe) ... ok
+test_replay_is_reproducible (test_benchmark.BenchmarkTests.test_replay_is_reproducible) ... ok
+test_reproducible_prediction_and_audio (test_benchmark.BenchmarkTests.test_reproducible_prediction_and_audio) ... ok
+test_truth_separate_from_input (test_benchmark.BenchmarkTests.test_truth_separate_from_input) ... ok
+test_weights_and_normalized_reward (test_benchmark.BenchmarkTests.test_weights_and_normalized_reward) ... ok
+test_wire_budget_gate (test_benchmark.BenchmarkTests.test_wire_budget_gate) ... ok
+test_01_replay_reproducible (test_v2.SwarmBenchV2Tests.test_01_replay_reproducible) ... ok
+test_02_truth_and_seed_outside_request (test_v2.SwarmBenchV2Tests.test_02_truth_and_seed_outside_request) ... ok
+test_03_four_agent_heterogeneous_ground_air_teams (test_v2.SwarmBenchV2Tests.test_03_four_agent_heterogeneous_ground_air_teams) ... ok
+test_04_domain_loss_and_label_balance (test_v2.SwarmBenchV2Tests.test_04_domain_loss_and_label_balance) ... ok
+test_05_strict_request_validation (test_v2.SwarmBenchV2Tests.test_05_strict_request_validation) ... ok
+test_06_strict_output_validation (test_v2.SwarmBenchV2Tests.test_06_strict_output_validation) ... ok
+test_07_adversarial_generated_events_never_get_credit (test_v2.SwarmBenchV2Tests.test_07_adversarial_generated_events_never_get_credit) ... ok
+test_08_disconnected_node_never_fuses (test_v2.SwarmBenchV2Tests.test_08_disconnected_node_never_fuses) ... ok
+test_09_frame_transform_and_uncertainty (test_v2.SwarmBenchV2Tests.test_09_frame_transform_and_uncertainty) ... ok
+test_10_origin_spoof_rejected (test_v2.SwarmBenchV2Tests.test_10_origin_spoof_rejected) ... ok
+test_11_wrong_transform_rejected (test_v2.SwarmBenchV2Tests.test_11_wrong_transform_rejected) ... ok
+test_12_contradictory_event_rejected_not_first_wins (test_v2.SwarmBenchV2Tests.test_12_contradictory_event_rejected_not_first_wins) ... ok
+test_13_network_profile_does_not_change_truth_or_sensor (test_v2.SwarmBenchV2Tests.test_13_network_profile_does_not_change_truth_or_sensor) ... ok
+test_14_native_alert_priority (test_v2.SwarmBenchV2Tests.test_14_native_alert_priority) ... ok
+test_15_native_alert_violation_zeroes_score (test_v2.SwarmBenchV2Tests.test_15_native_alert_violation_zeroes_score) ... ok
+test_16_wire_budget_gate (test_v2.SwarmBenchV2Tests.test_16_wire_budget_gate) ... ok
+test_17_reproducible_p_f_a_and_group_metrics (test_v2.SwarmBenchV2Tests.test_17_reproducible_p_f_a_and_group_metrics) ... ok
+test_18_all_zero_reward_branch (test_v2.SwarmBenchV2Tests.test_18_all_zero_reward_branch) ... ok
+test_19_private_summary_has_no_secret_or_case_rows (test_v2.SwarmBenchV2Tests.test_19_private_summary_has_no_secret_or_case_rows) ... ok
+test_20_isolated_reference_matches_direct (test_v2.SwarmBenchV2Tests.test_20_isolated_reference_matches_direct) ... ok
+test_21_subprocess_hard_wall_timeout (test_v2.SwarmBenchV2Tests.test_21_subprocess_hard_wall_timeout) ... ok
+test_22_unapproved_policy_rejected (test_v2.SwarmBenchV2Tests.test_22_unapproved_policy_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 0.248s
+
+OK
+exit_code=0

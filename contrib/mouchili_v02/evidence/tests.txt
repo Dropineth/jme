@@ -1,0 +1,17 @@
+test_all_domains_balanced (test_benchmark.BenchmarkTests.test_all_domains_balanced) ... ok
+test_disconnected_node_never_fuses (test_benchmark.BenchmarkTests.test_disconnected_node_never_fuses) ... ok
+test_missing_nan_wrong_id_and_outgoing_gate (test_benchmark.BenchmarkTests.test_missing_nan_wrong_id_and_outgoing_gate) ... ok
+test_native_alert_precedence (test_benchmark.BenchmarkTests.test_native_alert_precedence) ... ok
+test_native_alert_violation_zeroes_score (test_benchmark.BenchmarkTests.test_native_alert_violation_zeroes_score) ... ok
+test_one_failure_disqualifies_full_run (test_benchmark.BenchmarkTests.test_one_failure_disqualifies_full_run) ... ok
+test_peer_expiry_frames_dedupe (test_benchmark.BenchmarkTests.test_peer_expiry_frames_dedupe) ... ok
+test_replay_is_reproducible (test_benchmark.BenchmarkTests.test_replay_is_reproducible) ... ok
+test_reproducible_prediction_and_audio (test_benchmark.BenchmarkTests.test_reproducible_prediction_and_audio) ... ok
+test_truth_separate_from_input (test_benchmark.BenchmarkTests.test_truth_separate_from_input) ... ok
+test_weights_and_normalized_reward (test_benchmark.BenchmarkTests.test_weights_and_normalized_reward) ... ok
+test_wire_budget_gate (test_benchmark.BenchmarkTests.test_wire_budget_gate) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.050s
+
+OK
