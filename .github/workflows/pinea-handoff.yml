@@ -1,0 +1,48 @@
+name: JME Pinea handoff
+on:
+  push:
+    paths:
+      - 'swarmbench/pinea_handoff.py'
+      - 'tests/test_pinea_handoff.py'
+      - 'docs/PINEA_SWARM_HANDOFF.md'
+      - '.github/workflows/pinea-handoff.yml'
+  pull_request:
+    paths:
+      - 'swarmbench/pinea_handoff.py'
+      - 'tests/test_pinea_handoff.py'
+      - 'docs/PINEA_SWARM_HANDOFF.md'
+      - '.github/workflows/pinea-handoff.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  handoff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify frozen historical baseline
+        run: sha256sum -c CHECKSUMS.sha256
+      - name: Check handoff and independent PCM verification
+        run: |
+          python -m unittest discover -s tests -p test_pinea_handoff.py -v
+          python -m unittest discover -s tests -p test_pcm_evidence.py -v
+      - name: Package portable public handoff source
+        run: |
+          mkdir -p dist-pinea/swarmbench dist-pinea/docs
+          for f in __init__.py gates.py edge.py policies.py scenarios.py validator.py v2.py swarm_link.py music_bridge.py pcm_evidence.py pinea_handoff.py; do
+            cp "swarmbench/$f" dist-pinea/swarmbench/
+          done
+          cp contract.json dist-pinea/
+          cp docs/PINEA_SWARM_HANDOFF.md dist-pinea/docs/
+          printf '%s\n' "$GITHUB_SHA" > dist-pinea/SOURCE_COMMIT
+          (cd dist-pinea && find . -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/jme-pinea-sums && mv /tmp/jme-pinea-sums SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jme-pinea-handoff-${{ github.sha }}
+          path: dist-pinea/
+          if-no-files-found: error
+          retention-days: 14
