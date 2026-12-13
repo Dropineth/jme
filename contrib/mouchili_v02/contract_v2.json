@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0-candidate",
+  "base": "0.1.0",
+  "purpose": "Heterogeneous offline synthetic replay; no physical control",
+  "weights": {"P": 0.40, "F": 0.25, "A": 0.20, "E": 0.15},
+  "limits": {"peer_wire_bytes_per_case": 8192, "case_timeout_ms": 25, "peak_bytes": 8388608, "target_p95_ms": 1, "target_peak_bytes": 65536},
+  "loss_profiles": [0, 30, 50],
+  "audio_states": ["NORMAL", "DUCK", "MUTE"],
+  "reference": "basic_fusion",
+  "private_evaluation": "private seed supplied out-of-band; publish aggregates and seed hash only",
+  "communication": "single-hop direct observations; outgoing messages measured but not relayed in v0.2",
+  "scope": "No GNSS, network service, real hardware, vehicle/UAV/robot command or production safety claim"
+}

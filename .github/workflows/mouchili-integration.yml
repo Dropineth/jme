@@ -1,0 +1,33 @@
+name: JME Mouchili integration
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify root frozen baseline
+        run: sha256sum -c CHECKSUMS.sha256
+      - name: Root regression and integration tests
+        run: python -m unittest discover -s tests -v
+      - name: Original contributor tests (unmodified)
+        working-directory: contrib/mouchili_v02
+        run: python -m unittest discover -s tests -v
+      - name: Build reviewed public and host-bridge release
+        run: python -m swarmbench.mouchili_integration --out dist-mouchili
+      - name: Verify release
+        run: cd dist-mouchili && sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jme-mouchili-${{ github.sha }}
+          path: dist-mouchili/
+          if-no-files-found: error
+          retention-days: 14

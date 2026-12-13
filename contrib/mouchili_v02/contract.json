@@ -1,0 +1,12 @@
+{
+  "version": "0.1.0",
+  "purpose": "Ideathon prototype; synthetic replay only; no vehicle/robot control",
+  "weights": {"P": 0.40, "F": 0.25, "A": 0.20, "E": 0.15},
+  "units": {"time": "scenario-relative integer milliseconds", "position": "metres in declared frame", "probability": "[0,1]"},
+  "limits": {"peer_wire_bytes_per_case": 8192, "case_timeout_ms": 25, "peak_bytes": 8388608, "target_p95_ms": 1, "target_peak_bytes": 65536},
+  "audio_states": ["NORMAL", "DUCK", "MUTE"],
+  "reference": "basic_fusion",
+  "missing_policy": "any invalid, incomplete or failed case disqualifies entire evaluation; no positive weight",
+  "truth_boundary": "validator receives labels separately; reference runner trusts imported Python policies and is not an untrusted-code sandbox",
+  "scope": "Synthetic vehicles, tunnel ground robots, UAVs; no internet or GNSS input. No production safety claims."
+}

@@ -1,0 +1,15 @@
+{
+  "python": "3.12.12",
+  "platform": "Linux-6.18.62-x86_64-with-glibc2.36",
+  "tests": "34 tests passed (12 preserved v0.1 + 22 v0.2)",
+  "public_cases": 72,
+  "private_cases": 72,
+  "private_seed_storage": "outside repository; only SHA-256 in evidence",
+  "limitations": [
+    "synthetic single-hop direct observations only",
+    "no real radio, localization, Pinea or physical agent",
+    "private split is evaluator-generated, not an independent real-world dataset",
+    "trusted direct benchmark runner plus reference subprocess harness; no complete adversarial sandbox",
+    "runtime metrics are host-specific"
+  ]
+}

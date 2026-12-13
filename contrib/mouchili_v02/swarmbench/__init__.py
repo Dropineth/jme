@@ -1,0 +1,1 @@
+"""Independent Ideathon synthetic benchmark."""
