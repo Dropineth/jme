@@ -1,0 +1,51 @@
+name: Publish verified Ideathon roadshow media
+on:
+  push:
+    branches:
+      - submission/media-transfer-20261213
+    paths:
+      - '.github/workflows/publish-ideathon-media.yml'
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Reassemble approved media and verify exact original bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/jme-public-roadshow
+          cat .media-transfer/video-90.part-{0,1,2,3} > /tmp/jme-public-roadshow/JME_Three_Proofs_Demo_90s.mp4
+          cat .media-transfer/stage.part-{0,1,2,3} > /tmp/jme-public-roadshow/JME_Stage_Demo.html
+          cp .media-transfer/JME_Three_Proofs_Overview_30s.mp4 /tmp/jme-public-roadshow/
+          cp .media-transfer/{README.md,SHA256SUMS} /tmp/jme-public-roadshow/
+          (cd /tmp/jme-public-roadshow && sha256sum -c SHA256SUMS)
+          test "$(git hash-object /tmp/jme-public-roadshow/JME_Three_Proofs_Demo_90s.mp4)" = c098ccbaf8051868e7004edd240bc86da77f9a78
+          test "$(git hash-object /tmp/jme-public-roadshow/JME_Three_Proofs_Overview_30s.mp4)" = 5745ac0fd1fd97d6dc02f728182bf3e769785221
+          test "$(git hash-object /tmp/jme-public-roadshow/JME_Stage_Demo.html)" = a781061c63e0167f005ecbc466e2131e8812d0d5
+      - name: Publish only approved roadshow files to submission branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=ca0160e199e6cc2010056fa41087abfae3f8d412
+          target=refs/heads/submission/ideathon-final
+          test "$(git ls-remote --exit-code origin "$target" | cut -f1)" = "$base"
+          git checkout --detach "$base"
+          test ! -e docs/roadshow
+          mkdir -p docs/roadshow
+          cp /tmp/jme-public-roadshow/* docs/roadshow/
+          (cd docs/roadshow && sha256sum -c SHA256SUMS)
+          git add -- docs/roadshow/
+          test "$(git diff --cached --name-only | wc -l)" = 5
+          test -z "$(git diff --cached --name-only | grep -v '^docs/roadshow/' || true)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "docs: publish verified original roadshow videos and interactive demo"
+          test "$(git rev-parse HEAD^)" = "$base"
+          git push origin HEAD:"$target"
+          git rev-parse HEAD
