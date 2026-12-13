@@ -1,0 +1,32 @@
+name: JME team integration
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  team-closure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Preserve baseline
+        run: sha256sum -c CHECKSUMS.sha256
+      - name: Verify all unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Run actual host transport to mock music interface and validator
+        run: python -m swarmbench.team_smoke --out dist-team
+      - name: Check interface receipt and release digests
+        run: |
+          python -m swarmbench.music_bridge verify dist-team/sample_music_command.json dist-team/sample_mock_receipt.json --now-ms 5000
+          (cd dist-team && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jme-team-${{ github.sha }}
+          path: dist-team/
+          if-no-files-found: error
+          retention-days: 14
